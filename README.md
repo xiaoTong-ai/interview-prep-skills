@@ -2,7 +2,7 @@
 
 > 面向「后端 + Agent 实习」的面试训练 Agent Skills 套件：**路由 + 刷题复盘 + 八股自测 + 项目拷打 + 模拟面试**，带间隔复习与触发评测。
 
-[![ci](https://github.com/qiubeccc/interview-prep-skills/actions/workflows/ci.yml/badge.svg)](https://github.com/qiubeccc/interview-prep-skills/actions/workflows/ci.yml)
+[![ci](https://github.com/xiaoTong-ai/interview-prep-skills/actions/workflows/ci.yml/badge.svg)](https://github.com/xiaoTong-ai/interview-prep-skills/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 
@@ -57,7 +57,7 @@ flowchart TD
 ## 快速开始
 
 ```bash
-git clone https://github.com/qiubeccc/interview-prep-skills.git interview-prep-skills
+git clone https://github.com/xiaoTong-ai/interview-prep-skills.git interview-prep-skills
 cd interview-prep-skills
 mkdir -p notes && cp examples/notes/gaps.md notes/gaps.md   # 可选：用示例数据体验
 ```
