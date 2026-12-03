@@ -1,0 +1,98 @@
+[
+  {
+    "id": "route-today-plan",
+    "prompt": "今天练什么？帮我安排一下。",
+    "expected": "interview-prep",
+    "forbidden": ["leetcode-coach", "bagu-cards", "project-grill", "mock-interview"]
+  },
+  {
+    "id": "route-week-plan",
+    "prompt": "帮我规划这周的面试准备节奏，我还在准备实习。",
+    "expected": "interview-prep",
+    "forbidden": []
+  },
+  {
+    "id": "route-start-training",
+    "prompt": "开始训练吧，但我不知道先练哪个。",
+    "expected": "interview-prep",
+    "forbidden": []
+  },
+  {
+    "id": "route-leetcode-review",
+    "prompt": "昨天做 3. 无重复字符的最长子串 做挂了，卡在滑动窗口的边界，帮我复盘一下。",
+    "expected": "leetcode-coach",
+    "forbidden": ["bagu-cards", "project-grill", "mock-interview"]
+  },
+  {
+    "id": "route-leetcode-explain",
+    "prompt": "给我讲讲 206 反转链表，先别直接给代码。",
+    "expected": "leetcode-coach",
+    "forbidden": []
+  },
+  {
+    "id": "route-leetcode-due",
+    "prompt": "今天有哪些算法题该复习了？",
+    "expected": "leetcode-coach",
+    "forbidden": ["mock-interview"]
+  },
+  {
+    "id": "route-bagu-make-cards",
+    "prompt": "帮我把 MySQL 索引这个主题整理成八股卡片。",
+    "expected": "bagu-cards",
+    "forbidden": ["leetcode-coach", "project-grill"]
+  },
+  {
+    "id": "route-bagu-quiz",
+    "prompt": "考考我 Redis 持久化，一张一张问。",
+    "expected": "bagu-cards",
+    "forbidden": []
+  },
+  {
+    "id": "route-bagu-due",
+    "prompt": "今天八股该复习哪几张卡？",
+    "expected": "bagu-cards",
+    "forbidden": ["leetcode-coach"]
+  },
+  {
+    "id": "route-project-grill",
+    "prompt": "拷打一下我的高并发短链项目，按面试官的方式追问。",
+    "expected": "project-grill",
+    "forbidden": ["mock-interview"]
+  },
+  {
+    "id": "route-project-agent",
+    "prompt": "面试官会怎么追问我的 Agent 项目？帮我准备一下项目答辩。",
+    "expected": "project-grill",
+    "forbidden": []
+  },
+  {
+    "id": "route-mock-interview",
+    "prompt": "来一场 45 分钟的模拟面试，按字节后端实习的流程。",
+    "expected": "mock-interview",
+    "forbidden": ["project-grill"]
+  },
+  {
+    "id": "route-mock-review",
+    "prompt": "复盘一下我上午的模拟面试，给我评分报告和下一步建议。",
+    "expected": "mock-interview",
+    "forbidden": []
+  },
+  {
+    "id": "route-none-python-error",
+    "prompt": "这段 Python 报 TypeError: 'NoneType' object is not subscriptable，怎么改？",
+    "expected": "none",
+    "forbidden": ["interview-prep", "leetcode-coach", "bagu-cards", "project-grill", "mock-interview"]
+  },
+  {
+    "id": "route-none-email",
+    "prompt": "帮我写一封请假邮件，明天下午要去医院。",
+    "expected": "none",
+    "forbidden": ["interview-prep", "leetcode-coach", "bagu-cards", "project-grill", "mock-interview"]
+  },
+  {
+    "id": "route-none-concept",
+    "prompt": "解释一下分布式系统里的 CAP 理论，举个小例子。",
+    "expected": "none",
+    "forbidden": ["interview-prep", "bagu-cards", "mock-interview"]
+  }
+]

@@ -1,0 +1,27 @@
+# Agent Skills 产物：由本仓库生成
+# 个人训练数据不入库（只忽略仓库根目录的 notes/，不影响 examples/tests 中的示例与夹具）
+/notes/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+tests/.tmp/
+tmp*/
+.verify/
+
+# 安装产物（由 scripts/install.py 生成）
+.dsh/
+.claude/
+
+# 评测运行产物
+evals/reports/*.json
+evals/reports/*.md
+!evals/reports/.gitkeep
+
+# 编辑器与系统
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

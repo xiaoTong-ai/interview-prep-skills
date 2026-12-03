@@ -1,0 +1,29 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: 共享资源与生成副本一致
+        run: python scripts/sync_shared.py --check
+
+      - name: Skill 结构自检
+        run: python scripts/validate_skills.py
+
+      - name: 单元测试
+        run: python -m unittest discover -s tests -v
+
+      - name: 评测用例校验
+        run: python evals/run_evals.py --check
