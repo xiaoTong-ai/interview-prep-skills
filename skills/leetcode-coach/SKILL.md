@@ -75,6 +75,31 @@ description: LeetCode Hot100 刷题教练：复盘错题与卡点、生成可复
 
 用户只要求记录时，跳过讲解，直接按复盘模式第 1、7 步生成笔记，并在结尾给出下次复习日期。
 
+## 导入模式（批量链接）
+
+当用户粘贴一批 LeetCode 链接、或要求“把这些题导入/把 Hot100 加进来”时：
+
+1. 不要逐题手写笔记，先用**本 Skill 目录**下的导入脚本批量建骨架：
+
+   ```bash
+   # 从文件导入（每行一个链接，也接受 Markdown 表格/整段粘贴）
+   python scripts/import_problems.py --root <notes 目录> links.txt
+
+   # 直接传入链接或裸 slug
+   python scripts/import_problems.py --root <notes 目录> --text "https://leetcode.cn/problems/two-sum/"
+
+   # 预览、指定首次复习日期、把 100 题分散到 7 天
+   python scripts/import_problems.py --dry-run links.txt
+   python scripts/import_problems.py --next-review 2026-12-10 links.txt
+   python scripts/import_problems.py --spread 7 links.txt
+   ```
+
+2. 脚本只解析链接中的 slug，**不联网、不抓题面**；无法识别标题时先用 slug 占位，首次复盘时补齐。
+3. 已存在的同 id 笔记会跳过，不会覆盖用户手写内容；导入后报告新增/跳过/无效行数量。
+4. 导入完成后提示用户运行 `python scripts/review_queue.py list` 开始复习；`spread` 适合一次导入整份题单，避免某天全部到期。
+
+约束：仅支持 `leetcode.cn` / `leetcode.com` 的 `/problems/<slug>/` 链接或裸 slug；不导入题目原文。
+
 ## 禁止
 
 - 不编造题面、测试结果或复杂度；不确定的题号先向用户确认。

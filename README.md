@@ -28,7 +28,7 @@
 | Skill | 何时触发 | 产出 |
 |---|---|---|
 | `interview-prep` | 今天练什么、怎么安排、面试准备节奏 | 训练计划、路由到子技能 |
-| `leetcode-coach` | 复盘某题、讲题、查看今日复习题 | 结构化复盘笔记 + 复习队列更新 |
+| `leetcode-coach` | 复盘某题、讲题、查看今日复习题、批量导入链接 | 结构化复盘笔记 + 复习队列更新 |
 | `bagu-cards` | 整理八股主题、考考我、抽卡自测 | 一卡一问的知识卡片 + 评分 |
 | `project-grill` | 拷打项目、面试官会怎么追问 | 五层追问 + 带证据的评分与补强清单 |
 | `mock-interview` | 来一场模拟面试、复盘面试 | 完整面试 + 评分报告 + 7 天补强计划 |
@@ -90,6 +90,21 @@ Agent（leetcode-coach）：按复盘流程执行 → 写入 notes/problems/two-
 也可以显式调用：DSH / Claude Code 用 `/interview-prep` 等斜杠命令；Codex 用 `$interview-prep` 或直接说“用 interview-prep 排计划”。各运行时的目录、调用方式与排错见 [docs/usage.md](docs/usage.md)。
 
 > 说明：DSH、Codex、Claude Code 都按 `SKILL.md` 约定加载；本仓库只使用共同支持的 `name` + `description` 字段，保证跨运行时可用。
+
+## 批量导入 Hot100 链接
+
+`leetcode-coach` 自带离线导入器：把题单链接（每行一个，也接受 Markdown 表格或整段粘贴）一次性变成复盘笔记骨架。
+
+```bash
+# 100 题分散到未来 7 天复习，避免同一天全部到期
+python skills/leetcode-coach/scripts/import_problems.py --root notes --spread 7 links.txt
+
+# 也可以直接传文本、从 stdin 读、或先预览
+python skills/leetcode-coach/scripts/import_problems.py --root notes --text "https://leetcode.cn/problems/two-sum/"
+python skills/leetcode-coach/scripts/import_problems.py --root notes --dry-run links.txt
+```
+
+脚本只解析 URL 里的 slug，**不联网、不抓题面**；已存在的笔记会跳过，不会覆盖手写内容；标题/难度能从行内文字识别就写入，识别不到时先用 slug 占位，首次复盘时补齐。
 
 ## 目录结构
 

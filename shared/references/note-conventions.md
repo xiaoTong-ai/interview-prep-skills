@@ -71,6 +71,7 @@ created: 2026-12-03
 | `last_score` | 最近一次回忆评分 0–5 | 脚本 |
 | `last_review` / `next_review` | 上次/下次复习日期 | 脚本 |
 | `topic`、`title`、`difficulty` | 用于筛选与展示 | Agent |
+| `url` | 题目链接（可选，`import_problems.py` 导入时写入） | 导入脚本 / Agent |
 
 ## 3. 八股卡片 `notes/cards/<id>.md`
 
