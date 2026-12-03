@@ -14,6 +14,7 @@ tmp*/
 # 安装产物（由 scripts/install.py 生成）
 .dsh/
 .claude/
+.agents/
 
 # 评测运行产物
 evals/reports/*.json

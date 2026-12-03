@@ -63,16 +63,20 @@ cd interview-prep-skills
 mkdir -p notes && cp examples/notes/gaps.md notes/gaps.md   # 可选：用示例数据体验
 ```
 
-安装到 Agent 的 Skill 目录（按你的运行时二选一）：
+安装到 Agent 的 Skill 目录（按你的运行时选择）：
 
 ```bash
 # DeepSeek Harness（用户级，所有项目可用）
 python scripts/install.py --target user-dsh
 
+# OpenAI Codex（用户级，写入 $CODEX_HOME/skills，默认 ~/.codex/skills）
+python scripts/install.py --target user-codex
+
 # Claude Code（用户级）
 python scripts/install.py --target user-claude
 
-# 也可以只装到当前项目：--target project-dsh / project-claude
+# 项目内共享：.agents/skills（DSH 与 Codex 都会扫描）
+python scripts/install.py --target project-agents --project-root <项目根>
 ```
 
 新开一个会话，然后：
@@ -84,9 +88,9 @@ Agent（interview-prep）：读取到期队列 → 给出 90 分钟计划
 Agent（leetcode-coach）：按复盘流程执行 → 写入 notes/problems/two-sum.md
 ```
 
-也可以显式调用：`/interview-prep`、`/leetcode-coach`、`/bagu-cards`、`/project-grill`、`/mock-interview`。
+也可以显式调用：DSH / Claude Code 用 `/interview-prep` 等斜杠命令；Codex 用 `$interview-prep` 或直接说“用 interview-prep 排计划”。各运行时的目录、调用方式与排错见 [docs/usage.md](docs/usage.md)。
 
-> 说明：DSH 与 Claude Code 都按 `SKILL.md` 约定加载，本仓库只使用两者共同支持的 `name` + `description` 字段，保证跨运行时可用。
+> 说明：DSH、Codex、Claude Code 都按 `SKILL.md` 约定加载；本仓库只使用共同支持的 `name` + `description` 字段，保证跨运行时可用。
 
 ## 目录结构
 

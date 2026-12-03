@@ -1,9 +1,13 @@
 #!/usr/bin/env python3
-"""把仓库里的 Skill 安装到 DSH 或 Claude Code 的 Skill 目录。
+"""把仓库里的 Skill 安装到 Agent 的 Skill 目录。
+
+支持 DeepSeek Harness、OpenAI Codex、Claude Code，以及共享的 .agents/skills 约定。
 
 示例：
-  python scripts/install.py --target user-dsh        # 安装到 ~/.dsh/skills
-  python scripts/install.py --target project-claude  # 安装到 <cwd>/.claude/skills
+  python scripts/install.py --target user-dsh       # ~/.dsh/skills
+  python scripts/install.py --target user-codex     # $CODEX_HOME/skills（默认 ~/.codex/skills）
+  python scripts/install.py --target user-claude    # ~/.claude/skills
+  python scripts/install.py --target project-agents # <cwd>/.agents/skills（DSH 与 Codex 都扫描）
 """
 
 from __future__ import annotations
@@ -18,11 +22,33 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[1]
 SKILLS_DIR = REPO / "skills"
 
+
+def codex_home() -> Path:
+    """Codex 的配置根目录：优先 $CODEX_HOME，否则 ~/.codex。"""
+    configured = os.environ.get("CODEX_HOME")
+    return Path(configured).expanduser() if configured else Path.home() / ".codex"
+
+
 TARGETS = {
+    # 仓库级
     "project-dsh": lambda root: root / ".dsh" / "skills",
-    "user-dsh": lambda root: Path.home() / ".dsh" / "skills",
+    "project-agents": lambda root: root / ".agents" / "skills",  # DSH 与 Codex 共用
     "project-claude": lambda root: root / ".claude" / "skills",
+    # 用户级
+    "user-dsh": lambda root: Path.home() / ".dsh" / "skills",
+    "user-agents": lambda root: Path.home() / ".agents" / "skills",  # DSH 兼容根
+    "user-codex": lambda root: codex_home() / "skills",
     "user-claude": lambda root: Path.home() / ".claude" / "skills",
+}
+
+RUNTIME_HINTS = {
+    "project-dsh": "DeepSeek Harness：项目根目录开新会话后生效",
+    "project-agents": "DeepSeek Harness 与 OpenAI Codex 都会扫描 <项目根>/.agents/skills",
+    "project-claude": "Claude Code：在项目内开新会话后生效",
+    "user-dsh": "DeepSeek Harness：所有项目可用（~/.dsh/skills）",
+    "user-agents": "共享用户根：DeepSeek Harness 会扫描 ~/.agents/skills",
+    "user-codex": "OpenAI Codex：所有项目可用（$CODEX_HOME/skills，默认 ~/.codex/skills）",
+    "user-claude": "Claude Code：所有项目可用（~/.claude/skills）",
 }
 
 
@@ -66,7 +92,13 @@ def main() -> int:
     print(f"已安装 {len(installed)} 个 Skill 到 {base}")
     for name, mode in installed:
         print(f"  - {name}（{mode}）")
-    print("\n下一步：新开一个会话（或重启），然后输入“今天练什么”或 /interview-prep。")
+    print(f"\n{RUNTIME_HINTS[args.target]}")
+    if args.target == "user-codex":
+        print("下一步：新开 Codex 会话，输入 $interview-prep，或直接说“今天练什么”。")
+    elif args.target == "project-agents":
+        print("下一步：新开会话，输入 /interview-prep（Codex 用 $interview-prep），或直接说“今天练什么”。")
+    else:
+        print("下一步：新开会话（或重启），输入 /interview-prep，或直接说“今天练什么”。")
     print("注意：notes/ 请放在当前项目根目录，或用 INTERVIEW_NOTES_ROOT 指定。")
     return 0
 
