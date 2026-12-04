@@ -54,10 +54,11 @@ def main() -> int:
             print("今天没有到期的题目。")
             return 0
         print(f"到期题目：{len(rows)} 道（按逾期时间排序）\n")
-        print(f"{'#':<3}{'到期':<12}{'id':<26}{'stage':<7}{'lapses':<7}标题")
+        id_width = max(26, max(len(row["id"]) for row in rows) + 1)
+        print(f"{'#':<3}{'到期':<12}{'id':<{id_width}}{'stage':<7}{'lapses':<7}标题")
         for index, row in enumerate(rows, 1):
             print(
-                f"{index:<3}{row['next_review']:<12}{row['id']:<26}"
+                f"{index:<3}{row['next_review']:<12}{row['id']:<{id_width}}"
                 f"{row['stage']:<7}{row['lapses']:<7}{row['title']}"
             )
         print("\n一次只复习 1 题；评分后运行：")
